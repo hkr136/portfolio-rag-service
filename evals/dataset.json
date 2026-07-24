@@ -1,0 +1,20 @@
+[
+  {"id":"E01","query":"Через сколько дней я могу вернуть куртку, если она мне не подошла?","expected_status":"answered","expected_section":"Срок возврата"},
+  {"id":"E02","query":"Можно ли вернуть кроссовки, если я носил их на улице один день?","expected_status":"answered","expected_section":"Условия возврата товара надлежащего качества"},
+  {"id":"E03","query":"Могу ли я вернуть нижнее бельё с сохранённой упаковкой?","expected_status":"answered","expected_section":"Исключения"},
+  {"id":"E04","query":"Кто оплатит обратную доставку, если кроссовки оказались малы?","expected_status":"answered","expected_section":"Стоимость обратной доставки"},
+  {"id":"E05","query":"Куртка пришла с порванным швом. Кто оплатит отправку обратно?","expected_status":"answered","expected_section":"Возврат товара с браком"},
+  {"id":"E06","query":"Когда деньги вернутся на карту после одобренного возврата?","expected_status":"answered","expected_section":"Возврат денег"},
+  {"id":"E07","query":"Сколько стоит доставка в пункт выдачи для заказа на 3 000 ₽?","expected_status":"answered","expected_section":"Стоимость доставки в пункт выдачи"},
+  {"id":"E08","query":"Сколько стоит курьерская доставка для заказа на 6 000 ₽?","expected_status":"answered","expected_section":"Стоимость курьерской доставки"},
+  {"id":"E09","query":"Как можно оплатить заказ при доставке курьером?","expected_status":"answered","expected_section":"Оплата при получении"},
+  {"id":"E10","query":"Я отменил оплаченный заказ до отправки. Когда мне вернут деньги?","expected_status":"answered","expected_section":"Отмена оплаченного заказа до отправки"},
+  {"id":"E11","query":"Деньги списались, но заказ не появился в личном кабинете. Что делать?","expected_status":"answered","expected_section":"Если деньги списались, но заказ не появился"},
+  {"id":"E12","query":"Я не забрал заказ с оплатой при получении. С меня спишут деньги?","expected_status":"answered","expected_section":"Если заказ не забрали"},
+  {"id":"E13","query":"Сколько времени займёт доставка моего заказа?","expected_status":"needs_clarification","expected_section":"Как уточнить срок и стоимость"},
+  {"id":"E14","query":"Сколько стоит доставка?","expected_status":"needs_clarification","expected_section":"Как уточнить срок и стоимость"},
+  {"id":"E15","query":"Я могу не заплатить за заказ?","expected_status":"needs_clarification","expected_section":"Оплата при получении"},
+  {"id":"E16","query":"На стопу длиной 28 см какой размер ботинка мне лучше купить?","expected_status":"insufficient_evidence","expected_section":null},
+  {"id":"E17","query":"Сколько бонусов начислят за покупку?","expected_status":"insufficient_evidence","expected_section":null},
+  {"id":"E18","query":"Из какого материала сделана эта футболка?","expected_status":"insufficient_evidence","expected_section":null}
+]
