@@ -15,46 +15,56 @@ class RagService:
     @staticmethod
     def _clarification(query: str) -> str | None:
         lower = query.lower()
-        if "сколько стоит достав" in lower and not re.search(r"\d", lower):
-            return "Уточните способ доставки и сумму заказа, чтобы рассчитать стоимость."
-        if ("сколько времени" in lower or "срок достав" in lower) and not any(
-            place in lower for place in ("москв", "регион", "город")
+        if ("shipping cost" in lower or "how much" in lower) and not re.search(r"\d", lower):
+            return "Please provide a shipping method and order total so I can estimate the price."
+        if ("how long" in lower or "delivery time" in lower) and not any(
+            place in lower for place in ("moscow", "region", "city")
         ):
-            return "Уточните город или регион и способ доставки, чтобы рассчитать срок."
-        if "могу не заплат" in lower:
-            return "Уточните ситуацию: речь об оплате при получении или об уже оформленном заказе?"
+            return (
+                "Please provide a city or region and a shipping method so I can estimate the time."
+            )
+        if "not pay" in lower:
+            return (
+                "Please clarify: do you mean payment on delivery or an order "
+                "that has already been placed?"
+            )
         return None
 
     @staticmethod
     def _requires_product_catalog(query: str) -> bool:
         """Avoid treating generic policy mentions as evidence for product-specific facts."""
         lower = query.lower()
-        return ("стоп" in lower and "размер" in lower) or (
-            "какой размер" in lower and "ботин" in lower
+        return (
+            ("foot" in lower and "size" in lower)
+            or ("what size" in lower and "boot" in lower)
+            or "loyalty" in lower
         )
 
     @staticmethod
     def _clarification_section(query: str) -> str | None:
         lower = query.lower()
-        if "достав" in lower and ("сколько стоит" in lower or "сколько времени" in lower):
-            return "Как уточнить срок и стоимость"
-        if "могу не заплат" in lower:
-            return "Оплата при получении"
+        if ("shipping" in lower or "delivery" in lower) and (
+            "how much" in lower or "how long" in lower
+        ):
+            return "How to estimate delivery time and price"
+        if "not pay" in lower:
+            return "Payment on delivery"
         return None
 
     @staticmethod
     def _shipping_args(query: str) -> dict[str, object] | None:
         lower = query.lower()
-        amount = re.search(r"(?:на|сумм[ауе]?|заказ[ауе]?)?\s*(\d[\d\s]*)\s*(?:₽|руб)", lower)
+        amount = re.search(r"(?:for|total|order)?\s*(\d[\d\s,]*)\s*(?:rub|₽)", lower)
         if not amount:
             return None
-        if "пункт" in lower or "выдач" in lower:
+        if "pickup" in lower:
             method = "pickup_point"
-        elif "курьер" in lower:
+        elif "courier" in lower:
             method = "courier"
         else:
             return None
-        return {"method": method, "order_total_rub": float(amount.group(1).replace(" ", ""))}
+        order_total = float(amount.group(1).replace(" ", "").replace(",", ""))
+        return {"method": method, "order_total_rub": order_total}
 
     def ask(self, query: str, top_k: int = 3, include_debug: bool = False) -> AskResponse:
         started = time.perf_counter()
@@ -113,8 +123,7 @@ class RagService:
             return AskResponse(
                 status="insufficient_evidence",
                 answer=(
-                    "В доступной демонстрационной базе знаний нет подтверждённой "
-                    "информации для ответа."
+                    "The available demo knowledge base does not contain evidence for this answer."
                 ),
                 citations=[],
                 latency_ms=latency_ms,
@@ -127,10 +136,12 @@ class RagService:
         if quote_args:
             quote = execute_tool("shipping_quote", quote_args)
             tool_calls.append("shipping_quote")
-            method_label = "в пункт выдачи" if quote["method"] == "pickup_point" else "курьером"
+            method_label = (
+                "to a pickup point" if quote["method"] == "pickup_point" else "by courier"
+            )
             answer = (
-                f"По учебному тарифу доставка {method_label} для заказа на "
-                f"{int(quote['order_total_rub']):,} ₽ стоит {quote['shipping_price_rub']} ₽."
+                f"Under the demo tariff, shipping {method_label} for an order of "
+                f"{int(quote['order_total_rub']):,} RUB costs {quote['shipping_price_rub']} RUB."
             ).replace(",", " ")
         else:
             # The extractive fallback never represents text as an LLM-generated response.

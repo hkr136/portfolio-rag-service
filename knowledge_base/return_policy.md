@@ -1,35 +1,35 @@
-# Политика возврата и обмена
+# Returns and exchanges policy
 
-> Учебный документ для LLM-проекта. Правила вымышлены и не являются юридической консультацией или реальными условиями магазина.
+> Demo document for this LLM portfolio project. These rules are fictional, not legal advice, and not real store terms.
 
-## Срок возврата
+## Return window
 
-Одежду и обувь можно вернуть в течение 14 календарных дней после получения заказа.
+Clothing and footwear can be returned within 14 calendar days after delivery.
 
-## Условия возврата товара надлежащего качества
+## Conditions for returning an eligible item
 
-Товар можно вернуть, если он не был в носке и сохранил товарный вид. Для возврата должны быть сохранены бирки и оригинальная упаковка.
+An item can be returned if it has not been worn and retains its original appearance. Tags and original packaging must be kept.
 
-## Исключения
+## Exceptions
 
-Нижнее бельё возврату и обмену не подлежит.
+Underwear cannot be returned or exchanged.
 
-## Как оформить возврат
+## How to make a return
 
-1. Создайте заявку на возврат в личном кабинете.
-2. Укажите номер заказа и причину возврата.
-3. Следуйте инструкции по отправке товара, полученной после создания заявки.
-4. Отправьте товар обратно в магазин.
-5. Магазин получит и проверит товар.
+1. Create a return request in your account.
+2. Provide the order number and reason for the return.
+3. Follow the shipping instructions supplied after the request is created.
+4. Send the item back to the store.
+5. The store receives and inspects the item.
 
-## Стоимость обратной доставки
+## Return shipping cost
 
-Если товар не подошёл по размеру, цвету или другой причине, не связанной с браком, обратную доставку оплачивает клиент.
+If an item does not fit because of size, colour, or any reason unrelated to a defect, the customer pays the return shipping cost.
 
-## Возврат товара с браком
+## Returning a defective item
 
-Если товар получен с браком, обратную доставку оплачивает магазин. При создании заявки укажите номер заказа и опишите обнаруженный дефект.
+If an item arrives defective, the store pays the return shipping cost. Include the order number and describe the defect in the return request.
 
-## Возврат денег
+## Refunds
 
-Деньги возвращаются только после того, как магазин получил и проверил товар. После подтверждения возврата деньги поступают на исходный способ оплаты в течение 3–10 рабочих дней.
+Funds are refunded only after the store receives and inspects the item. After approval, funds arrive on the original payment method within 3–10 business days.

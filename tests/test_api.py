@@ -8,12 +8,12 @@ def test_health_and_ask() -> None:
         assert client.get("/healthz").json() == {"status": "ok"}
         response = client.post(
             "/ask",
-            json={"query": "Можно ли вернуть нижнее бельё?", "include_debug": True},
+            json={"query": "Can I return underwear?", "include_debug": True},
         )
         assert response.status_code == 200
         body = response.json()
         assert body["status"] == "answered"
-        assert body["citations"][0]["section"] == "Исключения"
+        assert body["citations"][0]["section"] == "Exceptions"
         assert body["retrieval"][0]["rerank_score"] >= body["retrieval"][0]["retrieval_score"]
 
 

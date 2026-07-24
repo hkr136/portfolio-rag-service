@@ -1,36 +1,36 @@
-# Доставка
+# Shipping
 
-> Учебный документ для LLM-проекта. Правила вымышлены и не являются реальными условиями магазина.
+> Demo document for this LLM portfolio project. These rules are fictional and not real store terms.
 
-## Способы доставки
+## Shipping methods
 
-Магазин предлагает два способа доставки:
+The store offers two shipping methods:
 
-- курьерская доставка;
-- доставка в пункт выдачи.
+- courier delivery;
+- pickup-point delivery.
 
-## Сроки доставки
+## Delivery times
 
-По Москве доставка обычно занимает 1–2 рабочих дня.
+Delivery within Moscow usually takes 1–2 business days.
 
-В регионы России доставка обычно занимает 3–7 рабочих дней.
+Delivery to other Russian regions usually takes 3–7 business days.
 
-Заказы, оформленные после 18:00 по местному времени магазина, передаются в обработку на следующий рабочий день. Это может увеличить общий срок доставки.
+Orders placed after 18:00 local store time are processed on the next business day, which can increase the total delivery time.
 
-## Стоимость доставки в пункт выдачи
+## Pickup-point delivery price
 
-Для заказов на сумму менее 5 000 ₽ доставка в пункт выдачи стоит 350 ₽.
+For orders below 5,000 RUB, pickup-point delivery costs 350 RUB.
 
-Для заказов на сумму от 5 000 ₽ доставка в пункт выдачи бесплатна.
+For orders of 5,000 RUB or more, pickup-point delivery is free.
 
-## Стоимость курьерской доставки
+## Courier delivery price
 
-Для заказов на сумму менее 5 000 ₽ курьерская доставка стоит 500 ₽.
+For orders below 5,000 RUB, courier delivery costs 500 RUB.
 
-Для заказов на сумму от 5 000 ₽ курьерская доставка стоит 250 ₽.
+For orders of 5,000 RUB or more, courier delivery costs 250 RUB.
 
-## Как уточнить срок и стоимость
+## How to estimate delivery time and price
 
-Чтобы рассчитать точный срок доставки, укажите город или регион и выберите способ доставки.
+To estimate the delivery time, provide a city or region and select a shipping method.
 
-Чтобы рассчитать точную стоимость доставки, укажите способ доставки и сумму заказа.
+To estimate the delivery price, provide a shipping method and order total.

@@ -1,35 +1,35 @@
-# Оплата
+# Payment
 
-> Учебный документ для LLM-проекта. Правила вымышлены и не являются реальными условиями магазина.
+> Demo document for this LLM portfolio project. These rules are fictional and not real store terms.
 
-## Способы оплаты
+## Payment methods
 
-В магазине доступны следующие способы оплаты:
+The store supports:
 
-- банковская карта онлайн;
-- Система быстрых платежей (СБП);
-- оплата при получении.
+- online bank card;
+- Faster Payments System (FPS);
+- payment on delivery.
 
-## Онлайн-оплата
+## Online payment
 
-При оплате банковской картой или через СБП деньги списываются после успешного оформления заказа.
+For bank card or FPS payments, funds are charged after the order is successfully placed.
 
-## Оплата при получении
+## Payment on delivery
 
-При оплате при получении клиент оплачивает заказ курьеру или в пункте выдачи.
+For payment on delivery, the customer pays the courier or at the pickup point.
 
-## Если деньги списались, но заказ не появился
+## Payment charged but order is missing
 
-Не оплачивайте заказ повторно. Сначала проверьте списание в банковском приложении и дождитесь обновления статуса заказа.
+Do not pay for the order again. First check the charge in the banking app and wait for the order status to refresh.
 
-Если заказ не появился, обратитесь в поддержку. Укажите время оплаты и номер платежа, если он доступен.
+If the order is still missing, contact support. Provide the payment time and payment reference, if available.
 
-Магазин проверит статус платежа. Если заказ не был создан, магазин либо восстановит заказ, либо оформит возврат денег на исходный способ оплаты.
+The store will check the payment. If no order was created, it will restore the order or refund the original payment method.
 
-## Отмена оплаченного заказа до отправки
+## Cancelling a paid order before shipment
 
-Если оплаченный заказ отменён до отправки, деньги возвращаются на исходный способ оплаты в течение 3–10 рабочих дней.
+If a paid order is cancelled before shipment, funds are returned to the original payment method within 3–10 business days.
 
-## Если заказ не забрали
+## Order not collected
 
-Если клиент выбрал оплату при получении и не забрал заказ, деньги не списываются. Товар возвращается в магазин.
+If the customer selected payment on delivery and does not collect the order, no money is charged. The item returns to the store.

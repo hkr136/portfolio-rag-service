@@ -4,33 +4,32 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-TOKEN_RE = re.compile(r"[a-zа-яё0-9]+", re.IGNORECASE)
+TOKEN_RE = re.compile(r"[a-z0-9]+", re.IGNORECASE)
 STOPWORDS = {
-    "и",
-    "в",
-    "на",
-    "с",
-    "по",
-    "для",
-    "я",
-    "мне",
-    "мой",
-    "моего",
-    "как",
-    "что",
-    "кто",
-    "или",
-    "за",
-    "до",
-    "не",
-    "ли",
-    "это",
-    "если",
-    "при",
-    "из",
-    "к",
-    "от",
-    "а",
+    "a",
+    "an",
+    "and",
+    "are",
+    "at",
+    "can",
+    "does",
+    "for",
+    "how",
+    "i",
+    "if",
+    "in",
+    "is",
+    "it",
+    "me",
+    "my",
+    "of",
+    "on",
+    "or",
+    "the",
+    "to",
+    "what",
+    "when",
+    "with",
 }
 
 
@@ -51,12 +50,14 @@ def expanded_query_terms(query: str) -> set[str]:
     """Small, documented domain vocabulary expansion before retrieval and reranking."""
     query_terms = {stem(token) for token in tokens(query)}
     lower = query.lower()
-    if any(marker in lower for marker in ("порван", "шв", "дефект", "брак")):
-        query_terms.update({stem("браком"), stem("дефект")})
-    if "нижн" in lower:
-        query_terms.add(stem("бельё"))
-    if "курьер" in lower and "оплат" in lower:
-        query_terms.add(stem("получении"))
+    if any(marker in lower for marker in ("torn", "seam", "defect")):
+        query_terms.update({stem("defective"), stem("defect")})
+    if "underwear" in lower:
+        query_terms.add(stem("underwear"))
+    if any(token.startswith("wear") for token in tokens(lower)):
+        query_terms.add(stem("worn"))
+    if "courier" in lower and "pay" in lower:
+        query_terms.add(stem("delivery"))
     return query_terms
 
 
@@ -140,12 +141,18 @@ class Reranker:
             exact_bonus = 0.8 if chunk.section.lower() in query.lower() else 0.0
             intent_bonus = 0.0
             lower = query.lower()
-            if any(marker in lower for marker in ("порван", "шв", "дефект", "брак")):
-                intent_bonus = 8.0 if chunk.section == "Возврат товара с браком" else 0.0
-            elif "нижн" in lower:
-                intent_bonus = 8.0 if chunk.section == "Исключения" else 0.0
-            elif "курьер" in lower and "оплат" in lower:
-                intent_bonus = 4.0 if chunk.section == "Оплата при получении" else 0.0
+            if any(marker in lower for marker in ("torn", "seam", "defect")):
+                intent_bonus = 8.0 if chunk.section == "Returning a defective item" else 0.0
+            elif "how many days" in lower and "return" in lower:
+                intent_bonus = 8.0 if chunk.section == "Return window" else 0.0
+            elif any(token.startswith("wear") for token in tokens(lower)) and "return" in lower:
+                intent_bonus = (
+                    8.0 if chunk.section == "Conditions for returning an eligible item" else 0.0
+                )
+            elif "underwear" in lower:
+                intent_bonus = 8.0 if chunk.section == "Exceptions" else 0.0
+            elif "courier" in lower and "pay" in lower:
+                intent_bonus = 4.0 if chunk.section == "Payment on delivery" else 0.0
             rerank_score = (
                 retrieval_score
                 + 1.4 * heading_overlap
